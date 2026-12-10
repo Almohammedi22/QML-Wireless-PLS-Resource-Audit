@@ -1,0 +1,55 @@
+{
+ "records": 601,
+ "agree": 577,
+ "disagree": 24,
+ "observed_agreement": 0.9600665557404326,
+ "expected_agreement": 0.7225865930603735,
+ "kappa": 0.8560507774295922,
+ "kappa_2dp": "0.86",
+ "a_include": 101,
+ "b_include": 99,
+ "b_include_a_exclude": [
+  "LOG-3",
+  "R0108",
+  "R0135",
+  "R0255",
+  "R0302",
+  "R0319",
+  "R0459",
+  "R0528",
+  "R0538",
+  "R0553",
+  "R0562"
+ ],
+ "reviewer_a": "First author (initial decisions)",
+ "reviewer_b": "Second reviewer",
+ "completion_date": "2026-12-08",
+ "comparison_type": "Independent title-and-abstract screening by two reviewers (Reviewer A versus Reviewer B)",
+ "retain_rule": "T1, T2, T3 and Unsure count as retain; Exclude counts as exclude",
+ "confusion_matrix": {
+  "a_retain_b_retain": 88,
+  "a_retain_b_exclude": 13,
+  "a_exclude_b_retain": 11,
+  "a_exclude_b_exclude": 489
+ },
+ "exact_category_agree": 567,
+ "category_only_differences": 10,
+ "b_decisions": {
+  "UNSURE": 52,
+  "EXCLUDE": 502,
+  "T1": 12,
+  "T2": 32,
+  "T3": 3
+ },
+ "input_sha256": {
+  "Workbook_1_Screening.xlsx": "24b903d838f975c707f5aa7b93f43731591ae63c7a3b36b68dc3ad4ae8cd194a",
+  "Second_screening_Reviewer_B_601_records_completed_2026-12-08.xlsx": "8bc0cf27574ed64c41c2c3e5a7b4d56d9577a1098267107cbaf3010d06265093"
+ },
+ "pending_author_scope_queries": 0,
+ "pending_record_ids": [],
+ "potential_additional_t3": [
+  "R0255"
+ ],
+ "binary_differences_existing_fulltext": 14,
+ "binary_differences_source_corroboration": 3
+}

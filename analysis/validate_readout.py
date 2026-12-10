@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the Section IX abstraction; no learned or hardware circuit is claimed.
+"""Validate the Section 9 abstraction; no learned or hardware circuit is claimed.
 
 Run beside resource_analysis_miso_wiretap.py:
   OPENBLAS_NUM_THREADS=1 python validate_readout.py --output readout_validation.json

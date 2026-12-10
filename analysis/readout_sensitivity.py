@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce output-mapping sensitivity and loss tails in Section IX and S-V.
+"""Reproduce output-mapping sensitivity and loss tails in Section 9.2.
 
 The target beamformer is an oracle supplied by a generalized eigensolver.
 This tests measurement-only costs, not a trained model or physical device.

@@ -1,0 +1,71 @@
+{
+  "pending": {
+    "R0108": [
+      "Method/source review required",
+      "Determine the actual autonomous-platform benchmarks and whether any radio PHY output is implemented.",
+      "The available abstract is generic. No full methods were located in the package or accessible primary source.",
+      "https://doi.org/10.1109/ICERCS65898.2025.11580532"
+    ],
+    "R0135": [
+      "Method/source review required",
+      "Check the book or relevant chapter for a primary evaluated radio PHY study. Do not use book publication type alone as X9.",
+      "Publisher description and contents mention field/brain models and beamforming, but do not settle a dedicated radio study.",
+      "https://www.routledge.com/Applications-of-Quantum-Field-Theory-to-Problems-in-Machine-Learning-Advanced-Techniques-Based-on-Path-Integrals/Parthasarathy/p/book/9781041281252"
+    ],
+    "R0255": [
+      "Potential additional T3 study",
+      "Review the proposed T3 eligibility and RB-allocation boundary. If retained, update the full-text log, Tier-3 extraction, corpus counts, PRISMA and manuscript together.",
+      "Public full text gives probability-driven RB assignment and transmit power in Eqs. (15)-(18), a PHY/energy objective in Eq. (19), and classical quantum-inspired rotations/amplification in Sec. IV. The existing scheduling-based X2 exclusion is not established by those equations.",
+      "https://www.researchgate.net/publication/408225917_Environmentally_Aware_Quantum-Inspired_Reinforcement_Learning_Framework_for_Green_Power_and_Resource_Optimization_in_6G_Heterogeneous_Networks"
+    ],
+    "R0302": [
+      "Method/source review required",
+      "Determine whether the reported matrix/precoding method is a non-learning solver (X10) or a trained eligible quantum model.",
+      "The supplied abstract does not identify the actual algorithm. No full methods were located.",
+      "https://doi.org/10.1109/IC3SE62002.2024.10593013"
+    ],
+    "R0319": [
+      "Method/source review required",
+      "Identify controlled resource variables and objective. Distinguish edge-task allocation from admitted PHY outputs.",
+      "The available abstract describes edge computation and task success without specifying the resource-control actions.",
+      "https://doi.org/10.1109/RFCoN62306.2025.11085353"
+    ],
+    "R0528": [
+      "Method/source review required",
+      "Check whether scheduling is time scheduling or grouping/association, and whether the RIS method is a trained learner or non-learning solver.",
+      "The abstract alone cannot establish boundary C or the learning-versus-solver distinction. No full methods were located.",
+      "https://doi.org/10.1109/TCE.2026.3687145"
+    ],
+    "R0553": [
+      "Method/source review required",
+      "Identify the IoT/CPS benchmark, actual actions and any admitted radio PHY output.",
+      "Generic edge-CPS resource and control examples do not settle the task. No accessible full methods were located.",
+      "https://doi.org/10.1109/ICMNWC66779.2025.11354370"
+    ]
+  },
+  "new_source_corroboration": {
+    "LOG-3": [
+      "Exclude",
+      "X1",
+      "A newly accessible author-posted abstract identifies rendering-task offloading, blockchain consensus and computation allocation. This supports the existing above-PHY exclusion.",
+      "https://www.researchgate.net/publication/349146344_Task_Offloading_for_Wireless_VR-Enabled_Medical_Treatment_With_Blockchain_Security_Using_Collective_Reinforcement_Learning",
+      "Abstract, paragraphs 2-4; accessed 2026-12-08"
+    ],
+    "R0459": [
+      "Exclude",
+      "X6",
+      "The corresponding public preprint evaluates nanorobot drug delivery and UAV search/coverage. It corroborates the existing non-PHY task interpretation. The published full text was not retrieved.",
+      "https://assets-eu.researchsquare.com/files/rs-7111581/v1_covered_44c1aa2e-bec1-44eb-b900-673ee3801ac0.pdf",
+      "Preprint Sec. 4.5, 5.1-5.2; published abstract DOI 10.1007/s42484-026-00361-0; accessed 2026-12-08"
+    ],
+    "R0562": [
+      "Exclude",
+      "X6",
+      "The primary full text uses UAV subsystem telemetry, including attitude, battery, GPS and inertial logs, for anomaly labels. This supports general cyber-physical analytics rather than radio PHY spoof detection.",
+      "https://arxiv.org/html/2605.19233v1",
+      "Sec. 2.1 and 2.3; accessed 2026-12-08"
+    ]
+  },
+  "existing_evidence_note": "Workbook 2 entries were inspected; their cited PDFs are not included in this package and were not newly re-read.",
+  "access_date": "2026-12-08"
+}

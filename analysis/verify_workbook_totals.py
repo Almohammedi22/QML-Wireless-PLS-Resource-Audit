@@ -4,10 +4,10 @@ workbooks (Python standard library only).
 
 Run from the analysis folder; the workbooks are read from ../workbooks:
     python verify_workbook_totals.py --output results/workbook_totals.json
-It checks the study accounting of Section II, the counts of the citation search
-(Section II-B, records in ../search/citation_search_2026-11-07)
-and the reporting indicators of Section VIII. The readout calculations of
-Section IX have their own scripts.
+It checks the study accounting of Section 2, the counts of the citation search
+(Section 2.2, records in ../search/citation_search_2026-11-07)
+and the reporting indicators of Section 8. The readout calculations of
+Section 9 have their own scripts.
 """
 from pathlib import Path
 from collections import Counter
@@ -26,7 +26,7 @@ def read_xlsx(path):
     vals={}
     for c in row.findall('m:c',N):
      v=c.find('m:v',N);inline=c.find('m:is',N)
-     val=ss[int(v.text)] if c.attrib.get('t')=='s' and v is not None else ''.join(inline.itertext()) if inline is not None else v.text if v is not None else ''
+     val=ss[int(v.text)] if c.attrib.get('t')=='s' and v is not None else ''.join(inline.itertext()) if inline is not None else (v.text or '') if v is not None else ''
      vals[re.sub('[0-9]','',c.attrib['r'])]=val
     rows[int(row.attrib['r'])]=vals
    out[sh.attrib['name']]=rows
@@ -43,6 +43,8 @@ def main():
  for key,col in [('qubits', 'AP'),('layers','AQ'),('shots','AR'),('execution_classifiable','AS'),('physical_hardware','AT'),('noise_stated','AU'),('explicitly_noiseless','AV'),('parameter_matched','AW')]:stats[key]=sum(d.get(col)=='Yes' for d in quantum)
  stats['tier1_qubits']=sum(d.get('AP')=='Yes' for d in tier1);stats['tier1_layers']=sum(d.get('AQ')=='Yes' for d in tier1);stats['tier1_shots']=sum(d.get('AR')=='Yes' for d in tier1)
  stats['not_auditable']=sum(d.get('BB','').startswith('Not auditable') for d in quantum)
+ # Studies reporting qubits, layers and shots with a classifiable execution environment (Section 8.2).
+ stats['all_four_reported']=sum(all(d.get(c)=='Yes' for c in ('AP','AQ','AR','AS')) for d in quantum)
  stats['evidence_levels']=dict(Counter(d.get('AE') or 'unassigned' for d in quantum))
  stats['tier3_classical']=sum(d.get('BF')=='Yes' for d in rows);stats['tier3_optical_CIM']=sum(d.get('BG')=='Yes' for d in rows);stats['tier3_both']=sum(d.get('BF')=='Yes' and d.get('BG')=='Yes' for d in rows)
  included_ids={d['A'] for d in rows};links={'R0268':'R0269','R0394':'R0164','R0497':'R0498','R0667':'R0659','R0152':'R0206','R0168':'R0167','R0251':'R0660','R0561':'R0167','R0715':'R0073'}
@@ -55,11 +57,11 @@ def main():
  stats['linked_included_reports_marked_exclude']=len(linked_included)
  stats['fulltext_exclusions']=stats['fulltext_rows_marked_exclude']-len(linked_included)
  assert stats['included_reports']+stats['fulltext_exclusions']==stats['assessed_reports']
- expected={'included_studies':65,'tier1':15,'tier2':40,'tier3':10,'assessed_reports':120,'unretrieved_reports':13,'fulltext_exclusions':47,'fulltext_rows_marked_exclude':55,'linked_included_reports_marked_exclude':8,'quantum_denominator':55,'qubits':39,'layers':38,'shots':14,'execution_classifiable':19,'physical_hardware':2,'noise_stated':6,'explicitly_noiseless':7,'parameter_matched':4,'tier1_qubits':11,'tier1_layers':8,'tier1_shots':0,'not_auditable':6,'tier3_classical':9,'tier3_optical_CIM':2,'tier3_both':1,'additional_included_reports':8,'included_reports':73}
+ expected={'included_studies':66,'tier1':15,'tier2':40,'tier3':11,'assessed_reports':126,'unretrieved_reports':14,'fulltext_exclusions':52,'fulltext_rows_marked_exclude':60,'linked_included_reports_marked_exclude':8,'quantum_denominator':55,'qubits':39,'layers':38,'shots':14,'execution_classifiable':19,'physical_hardware':2,'noise_stated':6,'explicitly_noiseless':7,'parameter_matched':4,'tier1_qubits':11,'tier1_layers':8,'tier1_shots':0,'not_auditable':6,'all_four_reported':6,'tier3_classical':10,'tier3_optical_CIM':2,'tier3_both':1,'additional_included_reports':8,'included_reports':74}
  for k,v in expected.items():assert stats[k]==v,(k,stats[k],v)
  assert stats['evidence_levels']=={'E1':7,'E2':5,'E3':5,'E4':2,'unassigned':36},stats['evidence_levels']
  decisions=Counter(d.get('Q') for d in assessed)
- assert decisions=={'T1':15,'T2':40,'T3':10,'Exclude':55},decisions
+ assert decisions=={'T1':15,'T2':40,'T3':11,'Exclude':60},decisions
  assert all(not d.get('Q') for d in missing)
  # first-author confirmation of the initial extraction; the study added by the citation search (CIT-1) may still be pending
  confirmed=sorted(d['A'] for d in rows if d.get('BE')=='Confirmed');pending=sorted(d['A'] for d in rows if d.get('BE')=='Pending')
@@ -86,7 +88,7 @@ def main():
  assert cs['passes']=={'1':{'retrieved':529,'new_unique':494,'seeds_or_already_screened':22,'after_cutoff':0,'screened':472,'excluded':471,'full_text':1},'2':{'retrieved':85,'new_unique':74,'seeds_or_already_screened':2,'after_cutoff':2,'screened':70,'excluded':70,'full_text':0}},cs['passes']
  inc=[r for r in screened if r['author_decision']=='Include T1 (analytical)'][0];wb2=[d for d in full.values() if d.get('A')=='CIT-1'][0]
  assert inc['doi'].lower()==wb2.get('L','').lower() and wb2.get('Q')=='T1' and [d['C'] for d in rows if d['A']=='CIT-1']==['TIER1_SECURITY']
- result={'status':'PASS','key_totals':stats,'citation_search':cs,'scope':'Study accounting (Section II), citation-search counts (Section II-B) and resource-reporting indicators (Section VIII), recomputed from Workbooks 2-4 and the citation-search records.'}
+ result={'status':'PASS','key_totals':stats,'citation_search':cs,'scope':'Study accounting (Section 2), citation-search counts (Section 2.2) and resource-reporting indicators (Section 8), recomputed from Workbooks 2-4 and the citation-search records.'}
  txt=json.dumps(result,indent=2);print(txt)
  if a.output:a.output.write_text(txt+'\n')
 

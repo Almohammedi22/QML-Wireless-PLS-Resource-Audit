@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Resource analysis for a representative secrecy problem (Section IX).
+Resource analysis for a representative secrecy problem (Section 9).
 
-This script reproduces the shot-budget and latency tables of Section IX. It estimates how many
+This script reproduces the shot-budget and latency tables of Section 9. It estimates how many
 measurement shots a quantum model would need to output a near-optimal secrecy
 beamformer for the MISO wiretap channel, and compares the resulting inference time
 with the channel coherence time.
@@ -162,7 +162,7 @@ def two_sig(x):
 
 
 def main():
-    p = argparse.ArgumentParser(description='Reproduces the shot-budget and latency tables of Section IX.')
+    p = argparse.ArgumentParser(description='Reproduces the shot-budget and latency tables of Section 9.')
     p.add_argument('--selftest', action='store_true')
     p.add_argument('--nt', type=int, nargs='+', default=[4, 16, 64])
     p.add_argument('--trials', type=int, default=2000)

@@ -1,13 +1,13 @@
 {
   "status": "PASS",
   "key_totals": {
-    "included_studies": 65,
+    "included_studies": 66,
     "tier1": 15,
     "tier2": 40,
-    "tier3": 10,
-    "assessed_reports": 120,
-    "unretrieved_reports": 13,
-    "fulltext_rows_marked_exclude": 55,
+    "tier3": 11,
+    "assessed_reports": 126,
+    "unretrieved_reports": 14,
+    "fulltext_rows_marked_exclude": 60,
     "quantum_denominator": 55,
     "qubits": 39,
     "layers": 38,
@@ -21,6 +21,7 @@
     "tier1_layers": 8,
     "tier1_shots": 0,
     "not_auditable": 6,
+    "all_four_reported": 6,
     "evidence_levels": {
       "unassigned": 36,
       "E1": 7,
@@ -28,14 +29,14 @@
       "E2": 5,
       "E4": 2
     },
-    "tier3_classical": 9,
+    "tier3_classical": 10,
     "tier3_optical_CIM": 2,
     "tier3_both": 1,
     "additional_included_reports": 8,
-    "included_reports": 73,
+    "included_reports": 74,
     "linked_included_reports_marked_exclude": 8,
-    "fulltext_exclusions": 47,
-    "extraction_confirmed": 65,
+    "fulltext_exclusions": 52,
+    "extraction_confirmed": 66,
     "extraction_confirmation_pending": []
   },
   "citation_search": {
@@ -79,5 +80,5 @@
       }
     }
   },
-  "scope": "Study accounting (Section II), citation-search counts (Section II-B) and resource-reporting indicators (Section VIII), recomputed from Workbooks 2-4 and the citation-search records."
+  "scope": "Study accounting (Section 2), citation-search counts (Section 2.2) and resource-reporting indicators (Section 8), recomputed from Workbooks 2-4 and the citation-search records."
 }

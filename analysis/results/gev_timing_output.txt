@@ -1,0 +1,5 @@
+CPU: Intel(R) Xeon(R) Processor (2 logical cores)
+Python 3.13.18, NumPy 2.5.3, SciPy 1.18.1
+BLAS threads: openblas=1, openblas=1
+N_t = 64, draws = 200, seed 1, solve only
+median 0.334 ms, 95th percentile 0.393 ms
