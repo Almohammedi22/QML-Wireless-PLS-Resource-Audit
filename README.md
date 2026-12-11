@@ -1,6 +1,6 @@
 # QML Wireless PLS Resource Audit
 
-Data and code for the article *Quantum Machine Learning for Wireless Physical-Layer Optimization and Security: A Critical Review and Resource Audit* by A. Almohammedi, N. Hakim, W. Jaafar and R. Langar.
+Data and code for the article *Quantum Machine Learning for Wireless Physical-Layer Optimization and Security: A Critical Review and Resource Audit* by A. Almohammedi, N. Hakim, R. Langar and W. Jaafar.
 
 ## Contents
 
